@@ -1,0 +1,55 @@
+# === Configuration for AdultGamesWorld -> Telegram channel bot ===
+telegram:
+  bot_token: "7859953527:AAFbqIK2Egu32IITMT97g5EYClY4xn7pjPE"
+  # channel username (e.g. @my_channel) or numeric chat_id (e.g. -1001234567890)
+  # Note: Make sure your bot is added as admin to the channel first
+  channel_id: "-1003039898178"  # Replace with your actual channel
+  # Whether to pin each new game post
+  pin_post: false
+
+scraper:
+  # Root site and category paths to scrape. You can add/remove categories.
+  base_url: "https://adultgamesworld.com"
+  categories:
+    - "/category/windows/"
+    - "/category/android/"
+    - "/category/mac/"
+  # How many listing pages to scan for each category on each run
+  max_pages_per_category: 1
+  # Seconds to wait between HTTP requests (be kind to the site)
+  request_delay_seconds: 1.0
+  # Timeout for HTTP requests
+  http_timeout_seconds: 25
+  # Use Playwright (headless browser) for pages that fail with requests (optional).
+  # If you set this to true, you must: `pip install playwright` and `playwright install`
+  enable_playwright_fallback: false
+  # Preferred host order when choosing a single link per platform (first found wins)
+  preferred_hosts:
+    - "ranoz"
+    - "mega"
+    - "pixeldrain"
+    - "gofile"
+    - "terabox"
+    - "rapidgator"
+    - "solix"
+    - "apkupload"
+    - "aupload"
+    - "workupload"
+    - "mixdrop"
+    - "filescdn"
+  # Keep all mirrors too (sent as extra row of buttons)
+  include_all_mirrors: false
+  # Maximum preview images to attach
+  max_preview_images: 10
+
+storage:
+  # SQLite DB file path; will be created automatically
+  sqlite_path: "data/bot.db"
+  # Folder for logs and backups
+  data_dir: "data"
+
+runtime:
+  # Use APScheduler to run periodically inside the process. If false, call `python main.py run-once`
+  enable_scheduler: false
+  schedule_cron: "0 7 * * *"  # every day at 07:00 server time
+  log_level: "INFO"
